@@ -1,0 +1,60 @@
+CREATE DATABASE jp;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('recruiter', 'applicant') NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE users ADD COLUMN name VARCHAR(100) AFTER id;
+
+CREATE TABLE jobs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    recruiter_id INT, -- Foreign key to `users` table
+    title VARCHAR(100),
+    description TEXT,
+    skills_required TEXT,
+    location VARCHAR(100),
+    salary DECIMAL(10, 2),
+    deadline DATE,
+    status ENUM('active', 'closed') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+CREATE TABLE applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    job_id INT NOT NULL,
+    applicant_id INT NOT NULL,
+    cv_path VARCHAR(255),
+    status ENUM('pending', 'shortlisted', 'rejected', 'selected') DEFAULT 'pending',
+    applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE,
+    FOREIGN KEY (applicant_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+
+
+ALTER TABLE applications
+ADD COLUMN name VARCHAR(255),
+ADD COLUMN email VARCHAR(255),
+ADD COLUMN phone VARCHAR(15);
+
+
+
+
+UPDATE jobs 
+SET status = 'active'
+WHERE status IS NULL OR status = '';
+
+-------------------------------------------------------------------------------------
+
+http://localhost/phpmyadmin/index.php?route=/sql&pos=0&db=jp&table=users
+
+
+
+

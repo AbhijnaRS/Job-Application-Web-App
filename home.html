@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB APPLICATION WEBSITE</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f9f0;
+            color: #003300;
+        }
+
+        
+        header {
+            background-color: #004d00;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #ccffcc;
+        }
+
+        
+        .container {
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        .container h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #004d00;
+            background-color: #e6ffe6;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            padding: 15px 30px;
+            font-size: 18px;
+            color: #004d00;
+            background: #ccffcc;
+            border: 2px solid #004d00;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #004d00;
+            color: #ccffcc;
+            cursor: pointer;
+        }
+
+        
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #004d00;
+            color: #ccffcc;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+       <h1>CareerCanvas</h1>
+    </header>
+    
+    
+    <div class="container">
+        <h2>Find Your Desired Job</h2>
+        <div class="buttons">
+            <a href="login.html" class="button">Applicant Login</a>
+            <a href="login.html" class="button">Recruiter Login</a>
+        </div>
+
+        <p style="margin: 40px 0; font-size: 18px; color: #004d00;">New here? Register to get started!</p>
+
+        <div class="buttons">
+            <a href="register.html?type=applicant" class="button">Register as Applicant</a>
+            <a href="register.html?type=recruiter" class="button">Register as Recruiter</a>
+        </div>
+    </div>
+
+   
+    <footer>
+        &copy; 2024 CareerCanvas WEBSITE. All Rights Reserved.
+    </footer>
+</body>
+</html>
