@@ -36,63 +36,62 @@ A PHP-based web application that provides a platform for applicants to browse an
 
 ## Project Structure
 
+```text
 Job-Application-Web-App/
-
 │
-
 ├── home.html
-
 ├── login.html
-
 ├── login.php
-
 ├── register.html
-
 ├── register.php
-
 │
-
 ├── applicant_dashboard.php
-
 ├── apply_job.php
-
 ├── apply_job_form.php
-
 │
-
 ├── recruiter_dashboard.php
-
 ├── create_job.php
-
 ├── edit_job.php
-
 ├── delete_job.php
-
 ├── update_status.php
-
 │
-
 ├── logout.php
-
 ├── db_connection.php
-
 ├── styles.css
-
 │
-
 ├── our_DB.txt
-
 ├── CV.txt
-
 │
-
 ├── uploads/
-
 │   └── CV files
-
 │
-
 └── README.md
+```
+
+## How It Works
+
+```
+User Registration
+       ↓
+     Login
+       ↓
+   Role Check
+       ↓
+ ┌─────┴─────┐
+ ↓           ↓
+Applicant   Recruiter
+ ↓           ↓
+Browse      Post Jobs
+Jobs        ↓
+ ↓          Manage Jobs
+Apply       ↓
+ ↓          View Applicants
+Upload CV   ↓
+ ↓          Update Status
+Track Status
+```
+
+The application uses session-based authentication to identify the logged-in user and provide access according to the user's role.
 
 ## User Roles
 
@@ -203,9 +202,15 @@ selected
 
 ## Database Relationship
 
-Users-->
-- Jobs
-- Applications
+```
+Users
+  │
+  ├───────────────┐
+  ↓               ↓
+Jobs          Applications
+  │               ↑
+  └───────────────┘
+```
 
 A recruiter can create multiple jobs, and applicants can submit applications for available jobs.
 
@@ -295,31 +300,25 @@ Rejected
 
 ## Application Workflow
 
+```
 Recruiter Creates Job
-
         ↓
 Job Appears in Applicant Dashboard
-
         ↓
 Applicant Selects Job
-
         ↓
 Applicant Uploads CV
-
         ↓
 Application Stored in MySQL
-
         ↓
 Recruiter Views Application
-
         ↓
 Recruiter Reviews CV
-
         ↓
 Application Status Updated
-
         ↓
 Pending / Shortlisted / Selected / Rejected
+```
 
 ## CV Upload
 
@@ -335,26 +334,22 @@ Each uploaded CV is given a unique file name to avoid conflicts.
 
 The application uses PHP sessions for authentication and role management.
 
+```
 Login
-
   ↓
-  
 Session Created
-
   ↓
-  
 Role Identified
-
   ↓
-  
 Applicant → Applicant Dashboard
 Recruiter → Recruiter Dashboard
-
+```
 Unauthorized users are redirected to the login page.
 
 ## Author
 
-Author: Abhijna R S
+This project is developed for Hackathon purpose to demonstrate the implementation of a database-driven Job Application Web Application using PHP, MySQL, HTML, and CSS.
 
-This project is developed for hackathon purpose to demonstrate the implementation of a database-driven Job Application Web Application using PHP, MySQL, HTML, and CSS.
+Author: Abhijna R S
+```
 
